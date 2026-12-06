@@ -1,0 +1,13 @@
+# How Pro Editors Fix Messy Interview Dialogue
+Channel: Inside The Edit | 2026-09-11 | 1300s | 5,591 views
+
+Directly applicable to any generated film carrying a real voiceover or a talking-head clip.
+
+1. **Lock the dialogue completely before you place a single visual.** SPECIFIC and the load-bearing point. "There's no way I would start painting B-roll around this" before correcting the errors, because otherwise you unpick dozens of dialogue edits inside a built sequence. For AI film: finish the VO cut first, then generate shots to the locked audio lengths.
+2. **The named error taxonomy, all of which you can grep an interview for.** SPECIFIC. False starts (a sentence begun, stopped, restarted), verbal tics ("you know" counted to 12 or 13 in one 60-second answer), repeated micro-phrases inside a sentence ("and the and the"), and pauses of roughly one second between thoughts. These are checkable, not aesthetic.
+3. **Two passes, not one: low-hanging fruit first, then a fine pass.** SPECIFIC workflow with a stated reason: he does the obvious cuts first to "create velocity in my cutting" and see progress fast, then goes back with a magnifying glass. Portable to a 35-second timeline as literally two passes.
+4. **Uneven pause distribution, not word choice, is what makes a speaker sound unconfident.** SPECIFIC and testable by looking at the waveform. He describes a "machine gun" burst pattern: something good fast, then a stall while the speaker composes. The fix is regularising the pause lengths. Contradicts the common note "just cut the ums", the pauses matter more than the filler words.
+5. **Find the intonation shift and use it as the ending.** SPECIFIC. He points at "I find that quite joyous" and notes the inflection changes, the rest is a list and this is the resolution. For a 30s film, locate the one line where the speaker's pitch resolves and make it the last line, regardless of where it fell in the raw take.
+6. **Three candidate endings means choose one, or cut all three.** SPECIFIC. The raw take ends three times; the pro move is to pick, not to stack. Common failure in short brand films is keeping two endings.
+7. **Cut on the audience's behalf: a pro spots bad dialogue editing in 10 to 15 seconds.** SPECIFIC and a useful bar. In a 35-second film that window is a third of the runtime, so the first three cuts carry the credibility of the whole thing.
+8. **Insert observational sync at the moment the studio line makes a claim.** SPECIFIC. He intercuts on-location audio from the same person at key moments to back up the studio interview. Applies to a generated film: when the VO asserts something, show it at that exact beat rather than illustrating generally.

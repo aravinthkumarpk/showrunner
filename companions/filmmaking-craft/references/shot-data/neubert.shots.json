@@ -1,0 +1,64 @@
+{
+  "source": "neubert-9-dollar-ad.mp4",
+  "title": "Neubert 9 dollar ad",
+  "lang": "en",
+  "meta": {
+    "durationSeconds": 30.12,
+    "fps": 24,
+    "width": 1920,
+    "height": 1080,
+    "aspect": "16:9",
+    "codec": "h264",
+    "hasAudio": true
+  },
+  "params": {
+    "sceneThreshold": 0.12,
+    "minShotSeconds": 0.3
+  },
+  "seedCuts": [],
+  "manualCuts": [
+    17.46
+  ],
+  "cast": [
+    {
+      "id": "C1",
+      "name": "Young man on pool float"
+    }
+  ],
+  "shots": [
+    {
+      "id": "S01",
+      "start": 0,
+      "end": 17.46,
+      "seconds": 17.46,
+      "motion": 5.5,
+      "size": "medium-close",
+      "category": "subject",
+      "camera": "pull-out",
+      "transitionIn": "cut",
+      "subjects": [
+        "C1"
+      ],
+      "frame": "A man in sunglasses lies on an orange doughnut float scrolling a phone, and the camera retreats continuously until he is a speck on open sea",
+      "onscreenText": "",
+      "audio": "",
+      "note": "boundary changed (was S01); annotations cleared ,  look at the frames again"
+    },
+    {
+      "id": "S02",
+      "start": 17.46,
+      "end": 30.12,
+      "seconds": 12.66,
+      "motion": 1.1,
+      "size": "extreme-wide",
+      "category": "text-card",
+      "camera": "micro-push",
+      "transitionIn": "cut",
+      "subjects": [],
+      "frame": "An aerial drifts across flat green water toward a bare sand edge while three white lines of copy replace each other",
+      "onscreenText": "You deserve your time off. / Let agents do the work. / Now available on runway.com / runway",
+      "audio": "",
+      "note": "boundary changed (was S01); annotations cleared ,  look at the frames again"
+    }
+  ]
+}

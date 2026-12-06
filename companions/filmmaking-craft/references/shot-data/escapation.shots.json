@@ -1,0 +1,64 @@
+{
+  "source": "escapation-ad.mp4",
+  "title": "Escapation ad",
+  "lang": "en",
+  "meta": {
+    "durationSeconds": 30.08,
+    "fps": 24,
+    "width": 1920,
+    "height": 1080,
+    "aspect": "16:9",
+    "codec": "h264",
+    "hasAudio": true
+  },
+  "params": {
+    "sceneThreshold": 0.12,
+    "minShotSeconds": 0.3
+  },
+  "seedCuts": [],
+  "manualCuts": [
+    15.08
+  ],
+  "cast": [
+    {
+      "id": "C1",
+      "name": "Surfer"
+    }
+  ],
+  "shots": [
+    {
+      "id": "S01",
+      "start": 0,
+      "end": 15.08,
+      "seconds": 15.08,
+      "motion": 3.65,
+      "size": "close",
+      "category": "subject",
+      "camera": "pull-out",
+      "transitionIn": "cut",
+      "subjects": [
+        "C1"
+      ],
+      "frame": "A surfer in a maroon wetsuit rests on her board reading a phone at golden hour, and the camera withdraws until she is alone on glassy water",
+      "onscreenText": "",
+      "audio": "",
+      "note": "boundary changed (was S01); annotations cleared ,  look at the frames again"
+    },
+    {
+      "id": "S02",
+      "start": 15.08,
+      "end": 30.08,
+      "seconds": 15,
+      "motion": 1.1,
+      "size": "extreme-wide",
+      "category": "text-card",
+      "camera": "micro-push",
+      "transitionIn": "cut",
+      "subjects": [],
+      "frame": "An aerial slides over still water toward pale sand while the same three lines of copy fade through in sequence",
+      "onscreenText": "You deserve your time off. / Let agents do the work. / Now available on runway.com / runway",
+      "audio": "",
+      "note": "boundary changed (was S01); annotations cleared ,  look at the frames again"
+    }
+  ]
+}

@@ -1,0 +1,370 @@
+{
+  "source": "deyy-ref.mp4",
+  "title": "BKU fan montage",
+  "lang": "en",
+  "meta": {
+    "durationSeconds": 11.54,
+    "fps": 25,
+    "width": 1280,
+    "height": 720,
+    "aspect": "16:9",
+    "codec": "h264",
+    "hasAudio": true
+  },
+  "params": {
+    "sceneThreshold": 0.3,
+    "minShotSeconds": 0.3
+  },
+  "seedCuts": [
+    2.24,
+    2.56,
+    3.08,
+    3.56,
+    4.04,
+    4.52,
+    5,
+    5.56,
+    6.64,
+    7.12,
+    7.64,
+    8.12,
+    8.56,
+    9.04,
+    9.56,
+    10.04,
+    10.44,
+    10.92
+  ],
+  "manualCuts": [],
+  "cast": [
+    {
+      "id": "C1",
+      "name": "Young woman (Mamitha Baiju)"
+    },
+    {
+      "id": "C2",
+      "name": "Man driving"
+    }
+  ],
+  "shots": [
+    {
+      "id": "S01",
+      "start": 0,
+      "end": 2.24,
+      "seconds": 2.24,
+      "motion": 1.05,
+      "size": "medium-wide",
+      "category": "establishing",
+      "camera": "static",
+      "transitionIn": "cut",
+      "subjects": [
+        "C2"
+      ],
+      "frame": "Seen from the rear seat of a car, a man drives through grey monsoon daylight, windscreen streaked with rain",
+      "onscreenText": "",
+      "audio": ""
+    },
+    {
+      "id": "S02",
+      "start": 2.24,
+      "end": 2.56,
+      "seconds": 0.32,
+      "motion": 56.9,
+      "size": "none",
+      "category": "transition",
+      "camera": "whip-pan",
+      "transitionIn": "cut",
+      "subjects": [],
+      "frame": "Two frames of near black, then a blurred smear of an interior that never resolves into a readable space",
+      "onscreenText": "",
+      "audio": ""
+    },
+    {
+      "id": "S03",
+      "start": 2.56,
+      "end": 3.08,
+      "seconds": 0.52,
+      "motion": 91.4,
+      "size": "close",
+      "category": "insert",
+      "camera": "static",
+      "transitionIn": "cut",
+      "subjects": [
+        "C1"
+      ],
+      "frame": "Hard white window slats fill the frame, a face pressed behind the bars catching a sliver of daylight",
+      "onscreenText": "",
+      "audio": ""
+    },
+    {
+      "id": "S04",
+      "start": 3.08,
+      "end": 3.56,
+      "seconds": 0.48,
+      "motion": 29.3,
+      "size": "medium",
+      "category": "subject",
+      "camera": "handheld",
+      "transitionIn": "cut",
+      "subjects": [
+        "C1"
+      ],
+      "frame": "She stands in a teal-walled room with an arm raised overhead holding a phone, hunting for signal",
+      "onscreenText": "",
+      "audio": ""
+    },
+    {
+      "id": "S05",
+      "start": 3.56,
+      "end": 4.04,
+      "seconds": 0.48,
+      "motion": 69.1,
+      "size": "medium-close",
+      "category": "subject",
+      "camera": "static",
+      "transitionIn": "cut",
+      "subjects": [
+        "C1"
+      ],
+      "frame": "At a desk under a wall calendar, a dark green tee, she looks straight down the lens without smiling",
+      "onscreenText": "OPTIMISTIC",
+      "audio": ""
+    },
+    {
+      "id": "S06",
+      "start": 4.04,
+      "end": 4.52,
+      "seconds": 0.48,
+      "motion": 21.4,
+      "size": "medium-close",
+      "category": "reaction",
+      "camera": "handheld",
+      "transitionIn": "cut",
+      "subjects": [
+        "C1"
+      ],
+      "frame": "Outdoors in a grey jacket, three quarter profile, she turns her head away from something offscreen",
+      "onscreenText": "",
+      "audio": ""
+    },
+    {
+      "id": "S07",
+      "start": 4.52,
+      "end": 5,
+      "seconds": 0.48,
+      "motion": 67.6,
+      "size": "medium-close",
+      "category": "subject",
+      "camera": "handheld",
+      "transitionIn": "cut",
+      "subjects": [
+        "C1"
+      ],
+      "frame": "In a pink dress inside a crowded hall, she breaks into a laugh that pulls her whole face upward",
+      "onscreenText": "",
+      "audio": ""
+    },
+    {
+      "id": "S08",
+      "start": 5,
+      "end": 5.56,
+      "seconds": 0.56,
+      "motion": 62.5,
+      "size": "wide",
+      "category": "subject",
+      "camera": "tracking",
+      "transitionIn": "cut",
+      "subjects": [
+        "C1"
+      ],
+      "frame": "A cream sari moves past a row of white temple statues, green garden behind, she walks left to right",
+      "onscreenText": "",
+      "audio": ""
+    },
+    {
+      "id": "S09",
+      "start": 5.56,
+      "end": 6.64,
+      "seconds": 1.08,
+      "motion": 42.45,
+      "size": "close",
+      "category": "subject",
+      "camera": "handheld",
+      "transitionIn": "cut",
+      "subjects": [
+        "C1"
+      ],
+      "frame": "Lying back in pink against a painted wall, a hoarding behind her, she tilts her chin toward the light",
+      "onscreenText": "CULTUR",
+      "audio": ""
+    },
+    {
+      "id": "S10",
+      "start": 6.64,
+      "end": 7.12,
+      "seconds": 0.48,
+      "motion": 32.2,
+      "size": "medium",
+      "category": "subject",
+      "camera": "handheld",
+      "transitionIn": "cut",
+      "subjects": [
+        "C1"
+      ],
+      "frame": "Wind lifts her hair across her face on an open street, the background blown to soft white daylight",
+      "onscreenText": "",
+      "audio": ""
+    },
+    {
+      "id": "S11",
+      "start": 7.12,
+      "end": 7.64,
+      "seconds": 0.52,
+      "motion": 58,
+      "size": "wide",
+      "category": "subject",
+      "camera": "static",
+      "transitionIn": "cut",
+      "subjects": [
+        "C1"
+      ],
+      "frame": "Framed deep inside a house behind a window grille, a yellow wall in the near foreground blocking half the view",
+      "onscreenText": "",
+      "audio": ""
+    },
+    {
+      "id": "S12",
+      "start": 7.64,
+      "end": 8.12,
+      "seconds": 0.48,
+      "motion": 17.7,
+      "size": "close",
+      "category": "reaction",
+      "camera": "micro-push",
+      "transitionIn": "cut",
+      "subjects": [
+        "C1"
+      ],
+      "frame": "In maroon at an open doorway, her smile arrives late and small, mostly in the eyes rather than the mouth",
+      "onscreenText": "",
+      "audio": ""
+    },
+    {
+      "id": "S13",
+      "start": 8.12,
+      "end": 8.56,
+      "seconds": 0.44,
+      "motion": 35.1,
+      "size": "close",
+      "category": "insert",
+      "camera": "static",
+      "transitionIn": "cut",
+      "subjects": [
+        "C1"
+      ],
+      "frame": "Fingers adjust an earring against a teal door, the gesture caught mid movement rather than posed",
+      "onscreenText": "",
+      "audio": ""
+    },
+    {
+      "id": "S14",
+      "start": 8.56,
+      "end": 9.04,
+      "seconds": 0.48,
+      "motion": 60.9,
+      "size": "medium",
+      "category": "subject",
+      "camera": "handheld",
+      "transitionIn": "cut",
+      "subjects": [
+        "C1"
+      ],
+      "frame": "A printed top in a school corridor, other students out of focus behind her, she glances back over a shoulder",
+      "onscreenText": "",
+      "audio": ""
+    },
+    {
+      "id": "S15",
+      "start": 9.04,
+      "end": 9.56,
+      "seconds": 0.52,
+      "motion": 36.7,
+      "size": "wide",
+      "category": "subject",
+      "camera": "tracking",
+      "transitionIn": "cut",
+      "subjects": [
+        "C1"
+      ],
+      "frame": "In blue she crosses in front of a white building, a garden wall sliding through the near foreground",
+      "onscreenText": "",
+      "audio": ""
+    },
+    {
+      "id": "S16",
+      "start": 9.56,
+      "end": 10.04,
+      "seconds": 0.48,
+      "motion": 55.7,
+      "size": "medium-close",
+      "category": "reaction",
+      "camera": "handheld",
+      "transitionIn": "cut",
+      "subjects": [
+        "C1"
+      ],
+      "frame": "Laughing hard among a crowd at a function, heads and shoulders crossing the lens on both sides",
+      "onscreenText": "",
+      "audio": ""
+    },
+    {
+      "id": "S17",
+      "start": 10.04,
+      "end": 10.44,
+      "seconds": 0.4,
+      "motion": 70,
+      "size": "medium-close",
+      "category": "subject",
+      "camera": "handheld",
+      "transitionIn": "cut",
+      "subjects": [
+        "C1"
+      ],
+      "frame": "Outdoors with a guitar across her lap, head bent to the strings, dappled green light behind",
+      "onscreenText": "",
+      "audio": ""
+    },
+    {
+      "id": "S18",
+      "start": 10.44,
+      "end": 10.92,
+      "seconds": 0.48,
+      "motion": 45.25,
+      "size": "extreme-close",
+      "category": "reaction",
+      "camera": "micro-push",
+      "transitionIn": "cut",
+      "subjects": [
+        "C1"
+      ],
+      "frame": "Only a smile and one eye fill the frame, the green background dissolved completely out of focus",
+      "onscreenText": "",
+      "audio": ""
+    },
+    {
+      "id": "S19",
+      "start": 10.92,
+      "end": 11.54,
+      "seconds": 0.62,
+      "motion": 0,
+      "size": "none",
+      "category": "text-card",
+      "camera": "static",
+      "transitionIn": "cut",
+      "subjects": [],
+      "frame": "A flat black card holds a single small white wordmark, no image, no movement, the film simply stops",
+      "onscreenText": "cinxcuts",
+      "audio": ""
+    }
+  ]
+}
