@@ -1,0 +1,15 @@
+# Tier B, what the YouTube sweep actually added
+
+The 6-month window is a hard filter and it cut almost all of the high-view evergreen storytelling instruction (Tyler Mowery, StudioBinder, Film Courage, Brandon Sanderson). What remained is thinner and more marketing-shaped than the masters tier, which is why Tier B is used only to corroborate or to sit quarantined in "One voice".
+
+## Where Tier B corroborated a master rule (raising its count)
+- **Kallaway, *The Neuroscience of Addictive Storytelling* (Apr 2026):** "Dopamine is not the pleasure chemical, it's the prediction chemical. Dopamine fires in your brain when you're trying to predict what might happen next. Not when you're getting a reward, but when you're anticipating getting it." This is a mechanism claim under Stanton's Archer quote and McKee's gap, so it raised rule 2 to five sources.
+- **Spencer Pawliw, *Storytelling ads* (Apr 2026):** breaks down a winning ad whose first two seconds are a question that looks obvious and is not ("What is the number one ingredient in most chocolate bars? I'll give you a hint, it is not cacao"), with the answer withheld. Corroborates rule 3, the hook as an unresolvable question rather than a statement.
+
+## Quarantined in "One voice"
+- **Lucas Alpay, *The 3-Act Structure is Killing Your Novel* (Apr 2026).** The most genuinely additive Tier B idea. Argues that Western structure "was industrialized in Hollywood", that Syd Field assigned page counts to keep audiences engaged around commercial breaks, and that it is "optimized for high-arousal emotions, fear, aggression, triumph, adrenaline". His charge: "The Western model demands that if your character wants a glass of water, the tap must be broken, the store must be closed, or a rival must be guarding the well... You're forcing a battlefield onto a garden." Offers kishotenketsu (introduction, development, twist, reconciliation) where the **twist recontextualises** rather than opposes. Single source, so quarantined, but it is directly relevant to our film, whose subject is craft and calm rather than antagonism, and it is the strongest available defence of a no-villain treatment. The counter that survives: kishotenketsu still has a turn (the ten), and our treatment's problem is that its turn costs nothing, which no structure forgives.
+- **Frederik Pahuus, *The Small Stories Framework* (May 2026).** "You don't need big transformations, impressive revenue numbers, or viral moments. All you need is to live your life and then share the small everyday stories that only you can tell." Supports the specificity rule from a different direction.
+- **Paritosh, I AM PARITOSH channel (Jul 2026, May 2026).** Three pillars: foundation, picture, garnishing. Mostly a public-speaking frame; nothing promoted.
+
+## What Tier B mostly is
+Audience-growth and conversion content with a storytelling label. Useful for hook mechanics and for the neuroscience framing, close to useless on structure at 36 seconds, and it contains no craft claim that the masters tier does not state better. That asymmetry is the reason for the tiering rule.

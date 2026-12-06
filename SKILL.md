@@ -155,9 +155,19 @@ The full set is in `references/learnings.md`. These are the ones that decided pa
 11. **Review cheap, master after a yes.** 1080p to review, 4K only after approval.
 12. **Keep the good parts of earlier versions,** and never let a rejected element come back.
 
-## Optional companions
+## Companion skills
 
-The original private version of this skill handed craft questions to four companion skills (story craft, shot craft, generated-video prompting, and shot-by-shot measurement of a reference film). They are not part of this release. Showrunner works without them: the grill, the techniques file and the scripts here cover a code-built film end to end. If you have your own skills for those jobs, call them at the matching step.
+Showrunner runs the gates. Five companion skills hold the craft, and they ship in this repo. `sh scripts/doctor.sh --install` links all of them into `~/.claude/skills/`. Each is optional: if one is missing, carry on with this skill's own references.
+
+| Step | Hand off to | For |
+|---|---|---|
+| 0. References | `video-shots`, `video-sync` | A measured shot list of each reference film, and an annotated review video of it |
+| 1. Grill | `storytelling-craft` | The want, gap, turn and cost, and the 19-question story checklist |
+| 3. Storyboard | `filmmaking-craft` | Where the eye goes, light, camera moves, shot lengths, rhythm |
+| 4 and 5. Prompt book and build | `ai-video-generation` | Any generated shot: prompt shape and word budget, references, model choice, retry discipline |
+| 6. Critique | `filmmaking-craft`, `video-shots` | The 19-point film checklist, and a measured shot table of your own cut |
+
+`storytelling-craft`, `filmmaking-craft` and `ai-video-generation` live in `companions/` under MIT, like this skill. `video-shots` and `video-sync` are by eternityspring, from reelbench-skills, under Apache 2.0, unchanged in `third_party/reelbench-skills/`. See `THIRD_PARTY_NOTICES.md`.
 
 ## Scripts
 

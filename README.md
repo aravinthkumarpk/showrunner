@@ -32,7 +32,23 @@ scripts/                 capture.mjs, board.mjs, render.sh, check.py, beatgrid.p
 scripts/tests/           tests for every script
 scripts/doctor.sh        checks your machine and links the skill into Claude Code
 examples/hello-film/     a 6 second starter film and run.sh that makes it end to end
+companions/              three craft skills: storytelling-craft, filmmaking-craft, ai-video-generation
+third_party/             video-shots and video-sync from reelbench-skills (Apache 2.0, unchanged)
 ```
+
+## Companion skills
+
+Showrunner decides when to stop and ask. The companions know the craft. `sh scripts/doctor.sh --install` links all six skills into `~/.claude/skills/`.
+
+| Skill | What it knows | Where |
+|---|---|---|
+| `storytelling-craft` | Story for 30 to 60 second films: one want, one gap, one turn, one cost. Ten rules ranked by how many sources agree (Sorkin, McKee, Stanton, Pixar, Duarte, Truby, Pandey, Vonnegut), and a 19-question checklist for "why does this feel average" | `companions/` |
+| `filmmaking-craft` | Light, camera moves, cuts and rhythm from Scorsese, Kurosawa, Deakins, Murch, Lubezki, Tarkovsky and the Malayalam new wave, plus three reference films measured shot by shot | `companions/` |
+| `ai-video-generation` | Writing shots for Seedance, MiniMax H3, Veo, Kling and Runway: word budgets per route, the motion grammar that stops frozen figures, reference handling, one-variable retries, music first | `companions/` |
+| `video-shots` | A measured shot list of any film: cuts, sizes, camera moves, contact sheets | `third_party/reelbench-skills/`, by eternityspring |
+| `video-sync` | An annotated review video: the film beside its shot table, the details changing at each cut | `third_party/reelbench-skills/`, by eternityspring |
+
+Every rule in the three craft skills says where it came from and how many sources back it. Rules marked `[ours]` come from Film B. You can skip any companion: showrunner runs a code-built film without them.
 
 The scripts use Node 22+ built-ins, the Python 3 standard library, ffmpeg, ffprobe and Google Chrome. Nothing to install from npm or pip.
 
@@ -106,7 +122,7 @@ The capture tests need Chrome (set `CHROME` if it is not on the usual path).
 ## What is not included
 
 - The private case notes behind the two films (verbatim verdicts, dates, product details).
-- Four companion skills the private version hands off to (story craft, shot craft, generated-video prompting, measuring a reference film). You do not need them: the grill, `references/techniques.md` and the scripts cover a code-built film end to end. Without them, step 0 measures reference films with ffmpeg and `beatgrid.py` only (no per-shot cut list), and generated footage gets less prompt guidance.
+- Full prompt texts copied from third-party prompt libraries. `ai-video-generation` keeps the statistics and short excerpts, and links to the source pages.
 - Any music or sound files. `references/sources.md` points to free ones and their licences.
 
 ## Licence

@@ -27,11 +27,18 @@ chrome=$(node -e "import('$HERE/scripts/lib/chrome.mjs').then(m => console.log(m
 if [ -n "$chrome" ]; then ok "chrome $chrome"
 else miss "Google Chrome" "install Google Chrome, or set CHROME to a Chrome or chrome-headless-shell binary"; fi
 
-skills="$HOME/.claude/skills/showrunner"
-if [ -e "$skills" ]; then ok "skill installed at $skills"
-elif [ "${1:-}" = "--install" ]; then
-  mkdir -p "$HOME/.claude/skills" && ln -s "$HERE" "$skills" && ok "linked $skills -> $HERE"
-else printf '  note  skill not installed. Run: sh scripts/doctor.sh --install\n'; fi
+# showrunner plus its companion skills, each linked into ~/.claude/skills/<name>
+link() {
+  dest="$HOME/.claude/skills/$1"
+  if [ -e "$dest" ]; then ok "skill $1 installed at $dest"
+  elif [ "$want_install" -eq 1 ]; then
+    mkdir -p "$HOME/.claude/skills" && ln -s "$2" "$dest" && ok "linked $dest -> $2"
+  else printf '  note  skill %s not installed. Run: sh scripts/doctor.sh --install\n' "$1"; fi
+}
+want_install=0; [ "${1:-}" = "--install" ] && want_install=1
+link showrunner "$HERE"
+for c in storytelling-craft filmmaking-craft ai-video-generation; do link "$c" "$HERE/companions/$c"; done
+for c in video-shots video-sync; do link "$c" "$HERE/third_party/reelbench-skills/skills/$c"; done
 
 echo "No API keys or paid services are needed for a film built in code."
 if [ "$bad" -eq 0 ]; then echo "PASS: ready. Next: sh examples/hello-film/run.sh"; else echo "FAIL: install what is marked MISS, then run this again."; fi
