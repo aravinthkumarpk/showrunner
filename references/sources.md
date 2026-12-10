@@ -37,6 +37,20 @@ brag also bundles music by ende.app (CC BY 4.0, Sascha Ende; credit "Music by en
 - mexicat P(doom): https://www.youtube.com/watch?v=5EoO5413dBY
 - The Slopcore films by anabology (ESCAPE VELOCITY, CLODYSSEY, BLISS), from their making-of notes
 
+## The Launch Video Playbook (Signalful)
+
+Gokul Rajaram, "The Launch Video Playbook", Signalful, 9 Dec 2026: https://www.signalful.com/p/the-launch-video-playbook. It watched nine AI launch videos frame by frame and compared their views on X. Only the introduction and rule 1 were free to read; rules 2 to 9 are known here by their titles, so where this skill words them, the wording is ours.
+
+| Rule | Where it lives here |
+|---|---|
+| 1. Write the one-page press release before the script | `launch-brief.md`; SKILL.md step 0.5 |
+| 2. Give people something to argue with | `grill.md` question 24 |
+| 3. Attach the launch to a conversation already happening | `grill.md` question 25 |
+| 5. Run 60 to 120 seconds | SKILL.md "Two formats"; `launch_check.py` length gate |
+| 6. Put the payoff in the first five seconds | `board.mjs` payoff rule; `board-format.md`; `launch_check.py` payoff gate |
+| 8. Keep the frame moving, and cut it 10% faster | SKILL.md step 5 trim pass; `check.py` pace gate; `launch_check.py` opening and moving gates |
+| 9. Make it work on mute, and cut it down for every channel | `launch_check.py` mute and channels gates; SKILL.md step 6 deliverables |
+
 ## Storytelling craft (Lenny's podcast and newsletter)
 
 - Matthew Dicks: https://www.youtube.com/watch?v=J4wguyJZI6A

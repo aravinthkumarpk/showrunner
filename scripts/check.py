@@ -9,6 +9,7 @@ Usage:
   python3 -I check.py film.mp4 --duration 20 --size 1920x1080 --fps 30
   python3 -I check.py film-4k.mp4 --duration 20 --size 3840x2160 --fps 60 --grid grid.json
   python3 -I check.py film.mp4 --black-ok 19.5-20.1 --max-freeze 2.5
+  python3 -I check.py cut-v2.mp4 --prev cut-v1.mp4 --format launch
 
 Gates:
   duration    container length within --duration-tol (default 0.05 s) of --duration
@@ -21,6 +22,9 @@ Gates:
   black       no black stretch of 0.1 s or more, except inside --black-ok ranges
   freeze      no fully frozen stretch of --max-freeze seconds (default 3.0) or more
   sync        with --grid: every detected hard cut lands within --sync-tol (0.04 s) of a beat or half-beat
+  pace        with --prev: the trim pass made this cut --trim (10%) shorter than the previous one, but not
+              shorter than the format's minimum (--format demo 20 s, launch 60 s, or --min-length). When the
+              previous cut was already at the minimum, the trim pass is skipped and the gate says so.
 """
 import argparse
 import json
@@ -31,6 +35,7 @@ import subprocess
 import sys
 
 RESULTS = []
+FORMAT_MIN = {'demo': 20.0, 'launch': 60.0}
 
 
 def die(msg):
@@ -103,6 +108,29 @@ def ranges(text):
     return out
 
 
+def pace(a, dur):
+    if not a.prev:
+        gate('SKIP', 'pace', 'no --prev given. After the first full cut, trim about 10% and pass that cut as --prev.')
+        return
+    if not os.path.isfile(a.prev):
+        die(f'previous cut not found: {a.prev}')
+    prev = float(probe(a.prev)['format'].get('duration', 0))
+    floor = a.min_length if a.min_length is not None else FORMAT_MIN.get(a.format, 0.0)
+    tol = a.duration_tol
+    where = f'{prev:.2f} to {dur:.2f} s'
+    if floor and dur < floor - tol:
+        gate('FAIL', 'pace', f'{where}: below the format minimum of {floor:g} s. Trim less.')
+    elif floor and prev <= floor + tol:
+        if dur > prev + tol:
+            gate('FAIL', 'pace', f'{where}: the cut grew. It was at the format minimum of {floor:g} s, so keep it there.')
+            return
+        gate('PASS', 'pace', f'{where}: the previous cut was already at the format minimum of {floor:g} s, so the trim pass skipped')
+    else:
+        target = max(floor, prev * (1 - a.trim))
+        why = f' (the format minimum is {floor:g} s)' if target == floor else ''
+        gate('PASS' if dur <= target + tol else 'FAIL', 'pace', f'{where} (want {target:.2f} s or less, {a.trim:.0%} shorter{why})')
+
+
 def main():
     ap = argparse.ArgumentParser(description='Measured gates on a finished film.')
     ap.add_argument('film')
@@ -117,6 +145,10 @@ def main():
     ap.add_argument('--max-freeze', type=float, default=3.0)
     ap.add_argument('--grid', help='beat grid JSON from beatgrid.py, for the sync gate')
     ap.add_argument('--sync-tol', type=float, default=0.04)
+    ap.add_argument('--prev', help='the previous full cut, for the trim pass (pace gate)')
+    ap.add_argument('--trim', type=float, default=0.10, help='how much shorter the trim pass aims, as a fraction')
+    ap.add_argument('--format', choices=sorted(FORMAT_MIN), help='sets the minimum length for the pace gate')
+    ap.add_argument('--min-length', type=float, help='minimum length in seconds; overrides --format')
     ap.add_argument('--strict', action='store_true', help='exit 2 when any gate was skipped')
     a = ap.parse_args()
 
@@ -196,6 +228,8 @@ def main():
                 gate('PASS', 'sync', 'no hard cuts detected (moves and fades are not checked)')
             else:
                 gate('FAIL' if off else 'PASS', 'sync', (f'{len(off)} of {len(found)} cuts off the grid at ' + ', '.join(f'{c:.3f} s' for c in off)) if off else f'{len(found)} cuts, all within {a.sync_tol:g} s of a beat or half-beat')
+
+    pace(a, dur)
 
     fails, skips = RESULTS.count('FAIL'), RESULTS.count('SKIP')
     print(f'\n{RESULTS.count("PASS")} passed, {fails} failed, {skips} skipped. Skipped is not passed.')
