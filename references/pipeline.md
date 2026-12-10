@@ -25,6 +25,8 @@ One folder per film. Version folders keep the good parts of earlier cuts findabl
 ```
 <film>/
   ledger.md            grill answers and every verdict, verbatim
+  launch-brief.md      launch films only: the one-page brief, agreed before the grill
+  overrides.md         written by board.mjs if a gate is passed by override, with the reason
   PRODUCTION.md        written at step 4 (production-template.md)
   prompts/             prompt book, only if any beat is generated
   music/               candidates, the picked track or synth.py, grid.json
@@ -34,6 +36,7 @@ One folder per film. Version folders keep the good parts of earlier cuts findabl
     audio/score.wav
     frames/            temporary, deleted after a verified encode
     out/               review cuts; out/final/ only after the lock
+                         (a launch film's out/final/ holds the main film, a 9:16 cut, a cut under 60 s, an .srt and the poster)
 ```
 
 ## 2. The page contract

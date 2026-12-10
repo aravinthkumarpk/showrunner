@@ -1,12 +1,12 @@
 // Tests for board.mjs. Needs Google Chrome and ffmpeg. Run: node --test 'scripts/tests/*.test.mjs'
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, rmSync, writeFileSync, existsSync } from 'node:fs';
+import { mkdtempSync, rmSync, writeFileSync, existsSync, readFileSync, mkdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { runNode, pngSize, makePng } from './helpers.mjs';
-import { validateBoard } from '../board.mjs';
+import { validateBoard, payoffStart, filmFolder, logOverride } from '../board.mjs';
 import { findChrome } from '../lib/chrome.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -63,6 +63,67 @@ test('validate: options need two or more images with labels', () => {
   assert.throws(() => validateBoard(b, tmp), /options/);
 });
 
+const launch = (payoffTime, extra = {}) => {
+  const b = board(6, { format: 'launch', ...extra });
+  b.panels[1].time = payoffTime; b.panels[1].payoff = true;
+  return b;
+};
+
+test('payoff: the start time is read from the panel time in seconds', () => {
+  assert.equal(payoffStart({ time: '3.2 to 5 s' }), 3.2);
+  assert.equal(payoffStart({ time: '4 s, on the beat' }), 4);
+  assert.equal(payoffStart({ time: '0-2.5 s' }), 0);
+  assert.equal(payoffStart({ time: 'on beat 4' }), null);
+});
+
+test('payoff: a launch board with the payoff panel by 5.0 s passes', () => {
+  assert.doesNotThrow(() => validateBoard(launch('3 to 6 s'), tmp));
+  assert.doesNotThrow(() => validateBoard(launch('5 to 7 s'), tmp));
+});
+
+test('payoff: a launch board refuses a payoff panel that starts after 5.0 s', () => {
+  assert.throws(() => validateBoard(launch('5.5 to 8 s'), tmp), /panel 2.*5\.5 s.*5\.0 s/);
+});
+
+test('payoff: a launch board needs exactly one payoff panel', () => {
+  const none = board(6, { format: 'launch' });
+  assert.throws(() => validateBoard(none, tmp), /payoff/);
+  const two = launch('2 to 4 s'); two.panels[2].payoff = true;
+  assert.throws(() => validateBoard(two, tmp), /one payoff panel/);
+});
+
+test('payoff: the payoff panel time must be in seconds on a launch board', () => {
+  assert.throws(() => validateBoard(launch('on beat 4'), tmp), /seconds/);
+});
+
+test('payoff: an override needs a stated one-line reason', () => {
+  assert.doesNotThrow(() => validateBoard(launch('7 to 9 s', { payoff_override: { reason: 'The director wants the cold open on the founder first.' } }), tmp));
+  assert.throws(() => validateBoard(launch('7 to 9 s', { payoff_override: { reason: '' } }), tmp), /reason/);
+  assert.throws(() => validateBoard(launch('7 to 9 s', { payoff_override: { reason: 'one\ntwo' } }), tmp), /one line/);
+  assert.throws(() => validateBoard(launch('7 to 9 s', { payoff_override: 'because' }), tmp), /reason/);
+});
+
+test('payoff: demo boards keep their old rules', () => {
+  const b = board(6); b.panels[4].payoff = true; b.panels[4].time = '12 to 15 s';
+  assert.doesNotThrow(() => validateBoard(b, tmp));
+  assert.doesNotThrow(() => validateBoard(board(6, { format: 'demo' }), tmp));
+  assert.throws(() => validateBoard(board(6, { format: 'hero' }), tmp), /format/);
+});
+
+test('payoff: an override is logged in the film folder', () => {
+  const film = join(tmp, 'film'); const dir = join(film, 'board'); mkdirSync(dir, { recursive: true });
+  assert.equal(filmFolder(dir), film);
+  assert.equal(filmFolder(tmp), tmp);
+  const b = launch('7 to 9 s', { version: 3, payoff_override: { reason: 'Cold open on the founder first.' } });
+  const log = logOverride(b, dir);
+  assert.equal(log, join(film, 'overrides.md'));
+  logOverride(b, dir);
+  const text = readFileSync(log, 'utf8');
+  assert.match(text, /board v3.*7 s.*Cold open on the founder first\./);
+  assert.equal(text.match(/Cold open/g).length, 1, 'one line per board version');
+  assert.equal(logOverride(launch('3 to 5 s'), dir), null);
+});
+
 test('render: writes board-v1.png at 2400 px wide and keeps the HTML beside it', { skip }, async () => {
   const b = board(7); b.panels[3].options = [{ label: 'A: hard cut', image: 'p8.png' }, { label: 'B: glide', image: 'p9.png' }];
   const f = write('board.json', b);
@@ -85,4 +146,16 @@ test('render: bad JSON fails loudly', async () => {
   const f = join(tmp, 'bad.json'); writeFileSync(f, '{nope');
   const r = await runNode(BOARD, [f]);
   assert.notEqual(r.code, 0); assert.match(r.stderr, /JSON/);
+});
+
+test('render: a launch board with an override renders and logs it', { skip }, async () => {
+  const dir = join(tmp, 'film2', 'board'); mkdirSync(dir, { recursive: true });
+  const b = launch('7 to 9 s', { payoff_override: { reason: 'Cold open on the founder first.' } });
+  b.panels.forEach((p) => { p.image = join('..', '..', p.image); });
+  const f = join(dir, 'board-v1.json'); writeFileSync(f, JSON.stringify(b));
+  const r = await runNode(BOARD, [f]);
+  assert.equal(r.code, 0, r.stderr);
+  assert.match(readFileSync(join(dir, 'board-v1.html'), 'utf8'), /Payoff/);
+  assert.match(readFileSync(join(tmp, 'film2', 'overrides.md'), 'utf8'), /Cold open/);
+  assert.match(r.stdout, /override/);
 });

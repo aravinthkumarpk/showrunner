@@ -6,7 +6,7 @@ Step 1 of showrunner. The goal is five agreed lines and one sentence. Everything
 
 1. How to run it
 2. The ledger file
-3. The sequence (23 questions in five groups)
+3. The sequence (23 questions in five groups, plus two for launch films)
 4. The gate
 5. Questions that wait for later steps
 6. Where each question comes from
@@ -90,6 +90,13 @@ The verdict table keeps running through every later step. The director's words g
 22. **Is a film the right format, and is polish the lever?** A plain walkthrough sometimes does as well. (Product Hunt guide: four weeks and up to USD 10K for a polished teaser.) Ask this early when the story is thin.
 23. **Have we told it to someone unwashed by the project?** (Fadell on Jobs: "tell other people who were unwashed by it".) The step 3 cold-viewer test does this for real.
 
+### F. Launch films only
+
+Start from the agreed launch brief (`launch-brief.md`); no answer may contradict it. Write both answers into the brief's last section, and use them to set the first 5 s.
+
+24. **What would a smart sceptic argue with?** The claim should be sharp enough that someone could reply "no, that is wrong". If nobody could argue with it, it is too soft. The payoff on screen by 5 s shows that outcome. (Signalful launch playbook, rule 2.)
+25. **Which conversation does this join?** Name the debate or trend the launch belongs to, in one line, so the post joins a thread people already follow. (Signalful launch playbook, rule 3.)
+
 ## 4. The gate
 
 The grill ends when these six are agreed and written in the ledger:
@@ -101,7 +108,7 @@ The grill ends when these six are agreed and written in the ledger:
 5. **The one line.** Exact words, exact case.
 6. **The film in one sentence.** With one image in it.
 
-Read them back to the director as a block and ask for one yes. Do not move to music or boards without it. If the director edits a line, the edit is the line.
+For a launch film, read the two group F answers back with them. Read them back to the director as a block and ask for one yes. Do not move to music or boards without it. If the director edits a line, the edit is the line.
 
 ## 5. Questions that wait for later steps
 
@@ -127,5 +134,6 @@ These are shot-craft questions. They come after the gate, at the track and the b
 | 12 | rule 25; Fadell |
 | 17 | rule 3 (Film B, 14 Sep) |
 | 21, 22, 23 | Kapoor; Bland; Product Hunt guide; Fadell |
+| 24, 25 | Signalful, "The Launch Video Playbook", rules 2 and 3 (titles only; the rule text is behind a paywall, so the wording here is ours) |
 
 The list was merged from 60 questions in two research passes and deduplicated to 23. Links to every source are in `sources.md`.

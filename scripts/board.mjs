@@ -6,6 +6,11 @@
 // Usage: node board.mjs film/board/board-v2.json [--out-dir film/board]
 // Writes board-v<version>.png and board-v<version>.html. It never overwrites a version: bump it.
 //
+// Launch films: set "format": "launch" and mark one panel "payoff": true. Its time must start with
+// seconds ("3.2 to 5 s") and it must start at 5.0 s or earlier, or the board is refused. To go past
+// 5.0 s, add "payoff_override": { "reason": "one line" }; the reason is shown on the sheet and logged
+// in the film folder's overrides.md (the folder above board/).
+//
 // board JSON (image paths are relative to the JSON file):
 // {
 //   "film": "Launch film", "version": 2, "changelog": "Opening cut from 3 s to 1 s.",
@@ -13,17 +18,41 @@
 //   "panels": [
 //     { "time": "0 to 1 s", "image": "t_00.70.png", "frame": "What the viewer sees",
 //       "words": "On-screen words, exactly (use \"\" for none)", "tool": "code (seek(t))",
-//       "sound": "kick on beat 1", "cost_usd": 0,
+//       "sound": "kick on beat 1", "cost_usd": 0, "payoff": false,
 //       "options": [ { "label": "A: hard cut", "image": "a.png" }, { "label": "B: glide", "image": "b.png" } ] }
 //   ]
 // }
-import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, appendFileSync, existsSync } from 'node:fs';
 import { dirname, join, resolve, basename } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { launch, fail, runMain } from './lib/chrome.mjs';
 
 const FIELDS = ['time', 'image', 'frame', 'words', 'tool', 'sound', 'cost_usd'];
 const WIDTH = 2400;
+const FORMATS = ['demo', 'launch'];
+export const PAYOFF_MAX_S = 5.0;
+
+// The start of a panel's time in seconds, or null when the time is not written in seconds.
+export function payoffStart(p) {
+  const m = /^\s*(\d+(?:\.\d+)?)\s*(?:s\b|to\b|-|$)/.exec(String(p.time));
+  return m ? Number(m[1]) : null;
+}
+
+// The film folder: the folder above board/, or the board JSON's own folder if it is not called board.
+export const filmFolder = (baseDir) => (basename(baseDir) === 'board' ? dirname(baseDir) : baseDir);
+
+// Appends one line per board version to <film>/overrides.md when the board overrides the payoff rule.
+export function logOverride(b, baseDir) {
+  if (!b.payoff_override) return null;
+  const file = join(filmFolder(baseDir), 'overrides.md');
+  const p = b.panels.find((x) => x.payoff === true);
+  const tag = `board v${b.version}:`;
+  if (existsSync(file) && readFileSync(file, 'utf8').split('\n').some((l) => l.includes(` ${tag} `))) return file;
+  if (!existsSync(file)) writeFileSync(file, '# Overrides\n\nEvery gate passed by override, with the stated reason. Append only.\n\n');
+  const day = new Date().toISOString().slice(0, 10);
+  appendFileSync(file, `- ${day} ${tag} payoff panel starts at ${payoffStart(p)} s, after the ${PAYOFF_MAX_S.toFixed(1)} s launch rule. Reason: ${b.payoff_override.reason.trim()}\n`);
+  return file;
+}
 
 export function validateBoard(b, baseDir) {
   if (!b || typeof b !== 'object') throw fail('The board must be a JSON object.');
@@ -47,8 +76,29 @@ export function validateBoard(b, baseDir) {
       imgs.push(...p.options.map((o) => o.image));
     }
     for (const im of imgs) if (!existsSync(resolve(baseDir, im))) throw fail(`panel ${i + 1}: image not found: ${im}`);
+    if (p.payoff !== undefined && typeof p.payoff !== 'boolean') throw fail(`panel ${i + 1}: "payoff" must be true or false.`);
   });
+  validatePayoff(b);
   return b;
+}
+
+function validatePayoff(b) {
+  if (b.format !== undefined && !FORMATS.includes(b.format)) throw fail(`"format" must be one of ${FORMATS.join(', ')}, got ${JSON.stringify(b.format)}.`);
+  const marked = b.panels.map((p, i) => [p, i]).filter(([p]) => p.payoff === true);
+  if (marked.length > 1) throw fail(`A board has one payoff panel; panels ${marked.map(([, i]) => i + 1).join(' and ')} are both marked.`);
+  if (b.format !== 'launch') return;
+  if (!marked.length) throw fail('A launch board marks its payoff panel with "payoff": true. The payoff lands by 5.0 s.');
+  const [p, i] = marked[0];
+  const start = payoffStart(p);
+  if (start === null) throw fail(`panel ${i + 1}: a launch board's payoff panel needs its time in seconds, like "3.2 to 5 s", got ${JSON.stringify(p.time)}.`);
+  const o = b.payoff_override;
+  if (o !== undefined) {
+    if (!o || typeof o !== 'object' || typeof o.reason !== 'string' || !o.reason.trim()) throw fail('"payoff_override" needs { "reason": "..." }: say why the payoff lands after 5.0 s.');
+    if (/\n/.test(o.reason.trim())) throw fail('"payoff_override" reason must be one line. Put the detail in the ledger.');
+  }
+  if (start > PAYOFF_MAX_S && o === undefined) {
+    throw fail(`panel ${i + 1}: the payoff starts at ${start} s, and a launch film shows its payoff by ${PAYOFF_MAX_S.toFixed(1)} s. Move it earlier, or add "payoff_override": { "reason": "..." } with the director's reason.`);
+  }
 }
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -63,7 +113,7 @@ export function boardHtml(b, baseDir) {
       : `<img class="hero" src="${src(p.image)}">`;
     const words = p.words === '' ? '<span class="none">no words on screen</span>' : `&ldquo;${esc(p.words)}&rdquo;`;
     return `<section class="card">${pic}
-      <div class="row"><span class="n">${i + 1}</span><span class="t">${esc(p.time)}</span>${p.options ? '<span class="choose">choose one</span>' : ''}</div>
+      <div class="row"><span class="n">${i + 1}</span><span class="t">${esc(p.time)}</span>${p.payoff === true ? '<span class="pay">Payoff</span>' : ''}${p.options ? '<span class="choose">choose one</span>' : ''}</div>
       <div class="w">${words}</div>
       <div class="d">${esc(p.frame)}</div>
       <div class="chips"><span><b>Tool</b> ${esc(p.tool)}</span><span><b>Sound</b> ${esc(p.sound)}</span><span class="${p.cost_usd > 0 ? 'cost spend' : 'cost'}"><b>Cost</b> ${usd(p.cost_usd)}</span></div>
@@ -89,6 +139,7 @@ main{display:grid;grid-template-columns:repeat(3,1fr);gap:36px 36px;padding:8px 
 .row{display:flex;gap:12px;align-items:center;margin-top:14px}
 .n{width:30px;height:30px;border-radius:15px;background:var(--ink);color:#fff;font-size:16px;font-weight:700;display:grid;place-items:center}
 .t{font-size:18px;font-weight:700;color:var(--blue);font-variant-numeric:tabular-nums}
+.pay{font-size:15px;font-weight:700;color:#fff;background:var(--blue);border-radius:6px;padding:2px 8px}
 .choose{margin-left:auto;font-size:15px;font-weight:600;color:var(--blue);border:1px solid var(--blue);border-radius:6px;padding:2px 8px}
 .w{font-size:24px;font-weight:650;letter-spacing:-.01em;margin-top:8px;line-height:1.3}.none{color:var(--sub);font-weight:500;font-style:italic}
 .d{font-size:18px;color:var(--sub);margin-top:6px;line-height:1.45}
@@ -100,8 +151,9 @@ footer{padding:0 64px 48px;font-size:18px;color:var(--sub)}
 </style></head><body>
 <header>
   <div><h1>${esc(b.film)} <em>board v${b.version}</em></h1>
-  <div class="meta"><b>Line:</b> &ldquo;${esc(b.line)}&rdquo; &nbsp;·&nbsp; <b>Track:</b> ${esc(b.track)}${b.duration_s ? ` &nbsp;·&nbsp; <b>Length:</b> ${esc(b.duration_s)} s` : ''} &nbsp;·&nbsp; ${b.panels.length} panels</div></div>
+  <div class="meta"><b>Line:</b> &ldquo;${esc(b.line)}&rdquo; &nbsp;·&nbsp; <b>Track:</b> ${esc(b.track)}${b.format ? ` &nbsp;·&nbsp; <b>Format:</b> ${esc(b.format)}` : ''}${b.duration_s ? ` &nbsp;·&nbsp; <b>Length:</b> ${esc(b.duration_s)} s` : ''} &nbsp;·&nbsp; ${b.panels.length} panels</div></div>
   <div class="total">Build cost if locked<strong>${usd(total)}</strong></div>
+  ${b.payoff_override ? `<div class="log"><b>Payoff override:</b> ${esc(b.payoff_override.reason)}</div>` : ''}
   ${b.version >= 2 ? `<div class="log"><b>Changed since v${b.version - 1}:</b> ${esc(b.changelog)}</div>` : ''}
 </header>
 <main>${b.panels.map(card).join('')}</main>
@@ -135,6 +187,8 @@ async function main() {
   } finally { await page.close(); }
   const total = b.panels.reduce((s, p) => s + p.cost_usd, 0);
   console.log(`board v${b.version}: ${png} (${b.panels.length} panels, build cost ${usd(total)})`);
+  const log = logOverride(b, baseDir);
+  if (log) console.log(`payoff override logged in ${log}`);
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) runMain(main);

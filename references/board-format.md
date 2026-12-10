@@ -22,11 +22,31 @@ Every panel carries all six. `board.mjs` refuses a panel that misses one.
 
 Optional `options`: two or more `{ label, image }` for a doubtful beat. They render side by side with a "choose one" tag. Recommend one in your message; do not leave the director a menu.
 
-Board-level fields: `film`, `version`, `changelog` (required from v2, one line), `track`, `duration_s`, `line` (the agreed one line). The sheet shows the total build cost at the top right, so every board says what a yes costs.
+Optional `payoff`: `true` on the one panel where the payoff lands on screen. A board may mark at most one.
+
+Board-level fields: `film`, `version`, `changelog` (required from v2, one line), `track`, `duration_s`, `line` (the agreed one line), `format` (`demo` or `launch`; leave it out for a demo), and `payoff_override` (launch boards only, below). The sheet shows the total build cost at the top right, so every board says what a yes costs.
 
 ```sh
 node scripts/board.mjs <film>/board/board-v2.json
 ```
+
+## Launch boards: the payoff by 5 s
+
+A launch film shows its payoff in the first 5 s (Signalful launch playbook, rule 6). On a board with `"format": "launch"`, `board.mjs`:
+
+- needs exactly one panel with `"payoff": true`;
+- needs that panel's `time` to start with seconds, like `"3.2 to 5 s"` or `"4 s, on the beat"` (`"on beat 8"` is refused, because it cannot be checked);
+- refuses the board if the payoff panel starts after 5.0 s.
+
+The only way past is an override with the director's reason, on one line:
+
+```json
+"payoff_override": { "reason": "The director wants ten seconds of the founder's problem first." }
+```
+
+The sheet shows the reason under the title, and `board.mjs` appends one line per board version to `<film>/overrides.md` (the folder above `board/`, or the JSON's own folder if it is not called `board`): the date, the board version, the payoff time and the reason. Record the director's words in the ledger too. An override nobody asked for is a gate passed on the director's behalf, which this skill never does.
+
+`launch_check.py --board` reads the same panel from the locked board at step 6, so the cut is checked against the time the director agreed.
 
 ## Before you show a board
 

@@ -1,12 +1,13 @@
 # Showrunner
 
-A Claude Code skill that turns a story you need told (a launch, an explainer, a customer win) into a 20 to 60 second film, and stops you at every point where saying "no" is still cheap.
+A Claude Code skill that turns a story you need told (a launch, an explainer, a customer win) into a short film (a 20 to 60 second demo or explainer, or a 60 to 120 second launch film with its payoff in the first 5 seconds), and stops you at every point where saying "no" is still cheap.
 
 Most AI video goes wrong in the same way. The agent starts generating before anyone agreed what the film says, keeps regenerating shots that will not hold, and grades its own homework. Showrunner puts seven gates in front of that, and only a person can pass them:
 
 | Step | What you get | Gate |
 |---|---|---|
 | 0. References | 2 or 3 films you call magic and 1 you call average, measured | You agree what the good ones share |
+| 0.5 Launch brief | Launch films only: one page with what launches, the problem, who it is for, the price and five FAQ lines | You OK the brief |
 | 1. Grill | A ledger with five agreed lines and one sentence | One yes on the six lines |
 | 2. Music and grid | A track picked by ear, and a measured beat grid | You agree the track |
 | 3. Storyboard | A versioned board with the build cost on it, an animatic, a sound-off cold-viewer test | "lock the board" |
@@ -28,7 +29,7 @@ The rules come from two real films by the author.
 ```
 SKILL.md                 the flow, the gates and the rules
 references/              grill, learnings, techniques, board format, production template, pipeline, critic, taste library, sources
-scripts/                 capture.mjs, board.mjs, render.sh, check.py, beatgrid.py, contrast.mjs, poster.sh, envelope.py
+scripts/                 capture.mjs, board.mjs, render.sh, check.py, launch_check.py, beatgrid.py, contrast.mjs, poster.sh, envelope.py
 scripts/tests/           tests for every script
 scripts/doctor.sh        checks your machine and links the skill into Claude Code
 examples/hello-film/     a 6 second starter film and run.sh that makes it end to end
@@ -39,9 +40,10 @@ The scripts use Node 22+ built-ins, the Python 3 standard library, ffmpeg, ffpro
 | Script | What it does |
 |---|---|
 | `capture.mjs` | Stills or every frame of a `seek(t)` page in headless Chrome; refuses a page that is not ready |
-| `board.mjs` | A storyboard sheet PNG from JSON; refuses a panel with a missing field; never overwrites a version |
+| `board.mjs` | A storyboard sheet PNG from JSON; refuses a panel with a missing field, and a launch board whose payoff lands after 5 s without a logged reason; never overwrites a version |
 | `render.sh` | Frames plus audio to MP4 (bt709, faststart, optional 8+ subframe blur); deletes frames only after a verified encode |
-| `check.py` | Measured gates on a finished file: duration, size, fps, frames, loudness, true peak, black, frozen stretches, cuts on the grid |
+| `check.py` | Measured gates on a finished file: duration, size, fps, frames, loudness, true peak, black, frozen stretches, cuts on the grid, and the 10% trim pass |
+| `launch_check.py` | Launch film gates: 60 to 120 s, payoff by 5 s, motion, caption reading time, a 9:16 cut, a cut under 60 s, the poster |
 | `beatgrid.py` | A beat grid from audio; says "low confidence" instead of guessing |
 | `contrast.mjs` | WCAG contrast at given times on a `seek(t)` page |
 | `poster.sh` | Bakes a poster into frame 0 without changing frame count or duration |
@@ -70,7 +72,7 @@ sh scripts/doctor.sh --install      # checks the tools above, links the skill in
 sh examples/hello-film/run.sh       # makes a 6 second film end to end
 ```
 
-`run.sh` writes a score in code, measures its beat grid, takes board stills, captures 180 frames, encodes the MP4, runs the measured gates (10 of 10 should pass) and bakes a poster into frame 0. Open `hello-film-out/hello-film-poster.mp4`. It takes about 25 seconds on a laptop.
+`run.sh` writes a score in code, measures its beat grid, takes board stills, captures 180 frames, encodes the MP4, runs the measured gates (10 should pass; the trim-pass gate skips, because the starter has no earlier cut) and bakes a poster into frame 0. Open `hello-film-out/hello-film-poster.mp4`. It takes about 25 seconds on a laptop.
 
 The starter film is `examples/hello-film/site/index.html`: one HTML page with `window.DURATION`, a pure `window.seek(t)` and `window.ready`. Every film this skill builds follows the same contract (`references/pipeline.md` section 2), so reading that one file is the fastest way to see how it works.
 

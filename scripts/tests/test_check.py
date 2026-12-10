@@ -134,6 +134,51 @@ class CheckTest(unittest.TestCase):
         self.assertEqual(r.returncode, 1)
         self.assertTrue(gate_line(r.stdout, 'audio').startswith('FAIL'))
 
+    def test_pace_is_skipped_without_a_previous_cut(self):
+        r = run(self.good)
+        self.assertTrue(gate_line(r.stdout, 'pace').startswith('SKIP'), r.stdout)
+
+    def test_pace_passes_when_the_cut_is_ten_percent_shorter(self):
+        prev = os.path.join(self.tmp, 'prev5.mp4')
+        film(prev, 'testsrc2', 5)
+        r = run(self.good, '--prev', prev)
+        self.assertTrue(gate_line(r.stdout, 'pace').startswith('PASS'), r.stdout)
+
+    def test_pace_fails_when_the_trim_is_too_small(self):
+        prev = os.path.join(self.tmp, 'prev42.mp4')
+        film(prev, 'testsrc2', 4.2)
+        r = run(self.good, '--prev', prev)
+        self.assertEqual(r.returncode, 1)
+        self.assertTrue(gate_line(r.stdout, 'pace').startswith('FAIL'), r.stdout)
+
+    def test_pace_stops_at_the_format_minimum(self):
+        prev = os.path.join(self.tmp, 'prev42b.mp4')
+        film(prev, 'testsrc2', 4.2)
+        r = run(self.good, '--prev', prev, '--min-length', '4')
+        line = gate_line(r.stdout, 'pace')
+        self.assertTrue(line.startswith('PASS'), r.stdout)
+        self.assertIn('minimum', line)
+
+    def test_pace_trim_is_skipped_when_already_at_the_minimum(self):
+        r = run(self.good, '--prev', self.good, '--min-length', '4')
+        line = gate_line(r.stdout, 'pace')
+        self.assertTrue(line.startswith('PASS'), r.stdout)
+        self.assertIn('trim pass skipped', line)
+
+    def test_pace_fails_when_a_cut_at_the_minimum_grows(self):
+        longer = os.path.join(self.tmp, 'longer5.mp4')
+        film(longer, 'testsrc2', 5)
+        r = run(longer, '--prev', self.good, '--min-length', '4')
+        self.assertTrue(gate_line(r.stdout, 'pace').startswith('FAIL'), r.stdout)
+
+    def test_pace_fails_below_the_format_minimum(self):
+        prev = os.path.join(self.tmp, 'prev5b.mp4')
+        film(prev, 'testsrc2', 5)
+        r = run(self.good, '--prev', prev, '--format', 'launch')
+        line = gate_line(r.stdout, 'pace')
+        self.assertTrue(line.startswith('FAIL'), r.stdout)
+        self.assertIn('60', line)
+
     def test_missing_file_fails_loudly(self):
         r = run(os.path.join(self.tmp, 'none.mp4'))
         self.assertNotEqual(r.returncode, 0)

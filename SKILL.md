@@ -1,6 +1,6 @@
 ---
 name: showrunner
-description: Turns a story someone needs told (a launch, an explainer, a customer win) into a short film of 20 to 60 seconds, from the first question to a locked master. Each step ends at a gate the director signs off: taste references, a grill kept in a ledger, a track and a measured beat grid, a versioned storyboard with its build cost, an animatic and a sound-off cold-viewer test, a production file and prompt book before any spend, the real product drawn in code (seek(t), headless Chrome, ffmpeg), measured gates, a separate critic, and 4K only after a yes. Use it for a launch film, promo, teaser, product demo, explainer or brand film; when someone says make a film, storyboard this, show me the board, lock the board, render it, or why does this cut feel average; or when they share films they like. Use it for one part too (a board, a re-cut, a 4K render).
+description: Turns a story someone needs told (a launch, an explainer, a customer win) into a short film, from the first question to a locked master. Two formats: a 20 to 60 second demo or explainer, and a 60 to 120 second launch film with its payoff by 5 seconds, a one-page brief and channel cuts. Each step ends at a gate the director signs off: taste references, a grill kept in a ledger, a track and a measured beat grid, a versioned storyboard with its build cost, an animatic and a sound-off cold-viewer test, a production file and prompt book before any spend, the real product drawn in code (seek(t), headless Chrome, ffmpeg), measured gates, a separate critic, and 4K only after a yes. Use it for a launch film, promo, teaser, product demo, explainer or brand film; when someone says make a film, storyboard this, show me the board, lock the board, render it, or why does this cut feel average; or when they share films they like. Use it for one part too (a board, a re-cut, a 4K render).
 ---
 
 # Showrunner
@@ -33,13 +33,25 @@ Before you trust any film plan, explain from `references/learnings.md` section 9
 - **Go all out on the first pass.** A one-pass output reads as low effort even when its base is right. Put that ambition into the first board, which costs nothing to make beautiful. It does not mean building before the gate.
 - Plain words, numbers instead of adjectives, no em dashes.
 
+## Two formats
+
+Agree the format at step 0 and write it in the ledger. It changes four things: the brief, two grill questions, the board's payoff rule and the deliverables.
+
+| Format | Length | Payoff | Extra steps |
+|---|---|---|---|
+| Demo or explainer | 20 to 60 s | Where the story needs it | None. This is the format every earlier film used. |
+| Launch | 60 to 120 s for the main film | On screen by 5 s | A launch brief before the grill (step 0.5); two more grill questions; a payoff panel on the board; a 9:16 cut, a cut under 60 s, an `.srt` and a poster, checked by `scripts/launch_check.py` |
+
+The launch numbers (60 to 120 s, payoff in the first 5 s) come from "The Launch Video Playbook" (Gokul Rajaram, Signalful, 9 Dec 2026), which measured nine AI launch videos. Its sample is small, so treat them as strong defaults the director can overrule, not laws.
+
 ## The flow
 
-Seven steps, each closed by a gate only the director can pass. Do not start a step before the previous gate is in the ledger. Building ahead of agreement caused every expensive failure on record.
+Seven steps, plus a launch brief for launch films, each closed by a gate only the director can pass. Do not start a step before the previous gate is in the ledger. Building ahead of agreement caused every expensive failure on record.
 
 | Step | You make | Gate (the director's words, recorded) |
 |---|---|---|
 | 0. References | Their 2 or 3 "magic" films and 1 "average", measured | They agree what the films have in common |
+| 0.5 Launch brief (launch films only) | `launch-brief.md`: what launches, the problem, who it is for, the price, five FAQ lines | Their OK on the brief |
 | 1. Grill | `ledger.md`: five agreed lines and one sentence | One yes on the six lines |
 | 2. Music and grid | A track picked by ear; `grid.json` | They agree the track |
 | 3. Storyboard | `board-vN.png`, animatic, cold-viewer retell | "lock the board" |
@@ -59,6 +71,13 @@ Ask for 2 or 3 films the director calls magic and 1 they call average, in one pl
 - Compare them with `references/taste-library.md`.
 - Write down what the magic films share and how the average one differs, in numbers where you can (cuts a minute, hook time, where the turn lands, words on screen). Then add them to the taste library.
 - If there is no time for this, use the taste library as it stands, and say so in the ledger.
+- Agree the format (demo or explainer, or launch) and write it in the ledger.
+
+### Step 0.5. Launch brief (launch films only)
+
+Before the grill, write `<film>/launch-brief.md` from `references/launch-brief.md`: one page with what launches, the viewer's problem, who it is for, the price, and five FAQ lines. Write every claim as what the user can now do, not what the product now has. Demos and explainers skip this step.
+
+**Gate:** the director's OK on the brief, recorded verbatim in the ledger with the brief's version. The grill, the board and the film never contradict it; if the story needs it to change, change the brief first and get a fresh OK.
 
 ### Step 1. Grill
 
@@ -71,6 +90,8 @@ Run `references/grill.md`: 23 questions drawn from published storytelling craft 
 4. The last frame.
 5. The one line, in exact words.
 6. The film in one sentence, with one image in it.
+
+For a launch film, ask two more questions (`references/grill.md` group F): "What would a smart sceptic argue with?" and "Which conversation does this join?". Write the answers into the launch brief and read them back with the six lines. They shape the first 5 s: the payoff on screen by 5 s is the outcome the sceptic would argue with.
 
 For a product film, recommend the real product flow as the spine and the viewer's own job as the protagonist. Do not invent a customer the viewer has no reason to care about. Check every line against the premise and against what the product does today, both ways. Over-claiming, and under-claiming from a stale doc, each cost a rewrite.
 
@@ -98,6 +119,7 @@ This is the cheap place to say no, so iterate here as much as the director wants
 - One image, 6 to 9 panels, laid on the grid. Each panel shows the frame, the time, the exact on-screen words, the tool that makes it, the sound cue and the cost. Build it with `node scripts/board.mjs board/board-vN.json`, which refuses a panel that leaves any of these out. The sheet shows the total build cost, so every board says what a yes costs.
 - For a code film, capture the panel stills from a rough timeline (`capture.mjs --stills`), so the board and the film share pixels. That rough timeline is board work at USD 0, not the build. Keep it to what the panels need.
 - For a doubtful beat, show options side by side and recommend one.
+- A launch board sets `"format": "launch"` and marks one panel `"payoff": true`. `board.mjs` refuses it if that panel starts after 5.0 s. The only way past is `"payoff_override": { "reason": "..." }` with the director's reason, which the sheet shows and `board.mjs` logs in `<film>/overrides.md`. Details in `references/board-format.md`.
 - Each panel's on-screen words must fit their hold: a short label settled at least 0.8 s, a sentence about 0.3 s per word, counted from when the whole line is on screen. Fast in, then hold; never fast in, then gone. Texture text is exempt. A message in a mocked app holds 0.3 s a word plus 1 s. Giant lines have at most 5 words a line, and a chat bubble has at most 12. Every text element meets the pixel floors in `references/board-format.md`, and the board carries a reading-time table and a legibility table. A reading fault found here is fixed on the board, never carried into a cut (rules 42 to 44). Lock only 1 to 3 panels to strong music cues: a major reveal may move up to 0.15 s toward a cue, a smaller entrance up to 0.10 s toward a beat, and story and readability win over cues. Details in `references/techniques.md` section 7.
 - Versioning: board-v1, then v2 with a one-line changelog. Never overwrite a version. Before you show a board, re-capture the stills from the current timeline, diff the board against the last one shown, and check that nothing rejected has come back.
 - Before the lock, a second model reviews every on-screen word against the house writing rules and, for a mocked app, against what the real app can show. Apply its small edits, and bring any change to an agreed line to the director (rule 47).
@@ -134,7 +156,9 @@ The default is the real product drawn in code. Every frame is a pure function of
 - Use parallel agents only with the file-ownership table from PRODUCTION.md. If a build agent makes no file changes for about 90 minutes and no build is running, replace it with a fresh agent that resumes from the ledger, the board files and the timeline (rule 49).
 - Pick techniques per beat from `references/techniques.md`: product UI, concept, character, kinetic type, generated footage, openings and endings, timing and sound numbers.
 
-**Gate:** a 1080p cut exists and `scripts/check.py` passes, with every SKIP explained.
+**Trim pass, every film.** After the first full cut, make one pass that aims about 10% shorter: cut dead air, tighten holds that run past their reading time, drop a beat that repeats. Story and reading holds still win. Then check it: `python3 -I scripts/check.py cut-v2.mp4 --prev cut-v1.mp4 --format demo` (or `--format launch`). The `pace` gate passes when the new cut is 10% shorter, or has reached the format's minimum (20 s for a demo, 60 s for a launch). If the first cut is already at the minimum, skip the pass; the gate says so.
+
+**Gate:** a 1080p cut exists, its trim pass is done, and `scripts/check.py` passes, with every SKIP explained.
 
 ### Step 6. Critique and refine
 
@@ -148,6 +172,15 @@ Follow `references/critic.md`.
 **Gate:** the final lock, in the director's words. 4K only after their yes. After the lock, any change is a new board version, never a patch on the master. Deliver from `out/final/` with a `LOCKED.md` (version, files, SHA-256, the director's words), and delete frame folders once their encodes are verified.
 
 Deliverables in `out/final/`: the master, with the poster baked into frame 0 by `sh scripts/poster.sh --in master.mp4 --at <strongest settled time> --poster poster.png --out master-poster.mp4` (only frame 0's pixels change; it checks frame count and duration are unchanged and fails otherwise), plus `poster.png` itself for platforms that take an uploaded thumbnail. Pick a frame with its text fully in, never a fade or mid-transition, because Slack, X and Discord grab frame 0 as the thumbnail.
+
+A launch film ships five things in `out/final/`: the main film (60 to 120 s), a 9:16 cut relaid from the same timeline (rule 45), a cut under 60 s, an `.srt` captions file, and the poster. A single 9:16 cut under 60 s covers two of them. Before calling the film done, run every measured gate on each cut, then:
+
+```sh
+python3 -I scripts/launch_check.py out/final/main.mp4 --board board/board-v7.json --srt out/final/main.srt \
+  --poster out/final/poster.png --cutdowns out/final/main-9x16.mp4,out/final/main-45s.mp4 --strict
+```
+
+It checks the length, motion in the first second, the payoff time from the locked board (an override passes and is named), no still stretch of 1.5 s, every caption's reading time, the cuts and the poster. Every SKIP is explained, and SKIP is not PASS.
 
 ## The rules that matter most
 
@@ -180,7 +213,8 @@ All are in `scripts/`. They use Node 22+ built-ins, Python 3 stdlib, ffmpeg and 
 | `capture.mjs` | Takes stills or every frame of a `seek(t)` page with headless Chrome. It checks `window.ready`, `window.DURATION`, `window.seek`, image loads and fonts. It refuses `file://` for media pages and resumes after a drop with `--resume`. |
 | `board.mjs` | Builds a storyboard sheet PNG from a JSON of 6 to 9 panels. It validates every field, shows the total cost, and never overwrites a version. |
 | `render.sh` | Turns frames plus audio into an MP4: bt709 tags, faststart, optional tmix blur of 8 or more subframes. It deletes frames only after a verified encode. |
-| `check.py` | Runs the measured gates on a finished file and prints PASS, FAIL or SKIP per gate. It exits non-zero on a fail. |
+| `check.py` | Runs the measured gates on a finished file and prints PASS, FAIL or SKIP per gate. It exits non-zero on a fail. With `--prev`, the `pace` gate checks the trim pass. |
+| `launch_check.py` | The launch film gates: length, opening motion, payoff by 5 s from the board, no long still, caption reading time, a 9:16 cut and a cut under 60 s, the poster. |
 | `beatgrid.py` | Builds a beat grid from audio, using energy flux and a comb fit. If its confidence is low, it says so instead of guessing. |
 | `contrast.mjs` | WCAG contrast gate on a `seek(t)` page at given times: per text element ratio, from DOM colours or screenshot pixels behind the text. Exit 1 on a FAIL, 2 when unverified (zero text checked). |
 | `poster.sh` | Bakes a poster into frame 0 of a film (optionally pulling it with `--at T`). Verifies frame count, duration and audio unchanged; never overwrites without `--force`. |
@@ -199,6 +233,7 @@ sh scripts/tests/test_poster.sh
 | File | Read it |
 |---|---|
 | `references/learnings.md` | Before the grill, and before you show any board or cut. 50 rules from real verdicts, plus the validation gate. |
+| `references/launch-brief.md` | At step 0.5, launch films only. The one-page brief, its template and its gate. |
 | `references/grill.md` | At step 1. The question sequence, the ledger template and the gate. |
 | `references/taste-library.md` | At step 0, and when choosing a technique. Each entry says how we know it. |
 | `references/techniques.md` | At steps 3 and 5. Moves by beat type, timing numbers, sound rules and the banned list. |
